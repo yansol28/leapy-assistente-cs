@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente de Suporte CS Leapy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Assistente de Suporte CS Leapy</h1>
+    </header>
+
+    <main>
+        <div id="api-key-container">
+            <label for="api-key">Chave da API Gemini:</label>
+            <input type="password" id="api-key" placeholder="Insira sua chave aqui" tabindex="1">
+            <button id="toggle-visibility" type="button"></button>
+        </div>
+
+        <form id="question-form">
+            <textarea id="question" placeholder="Faça sua pergunta aqui..." required tabindex="3"></textarea>
+            <button type="submit" tabindex="4">Enviar</button>
+        </form>
+
+        <div id="loading-indicator" style="display: none;">Carregando...</div>
+        
+        <div id="result-container"></div>
+    </main>
+
+    <script src="js/foco-teclado.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/busca.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

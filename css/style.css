@@ -1,0 +1,219 @@
+:root {
+  --ink: #1C2B3A;
+  --ink-soft: #4A5A6A;
+  --muted: #7C8B99;
+  --surface: #FFFFFF;
+  --bg: #F3F5F7;
+  --border: #DDE3E8;
+  --accent: #2C5F8A;
+  --accent-soft: #E8F0F7;
+  --source-tag: #8A6D2C;
+  --source-bg: #FBF6EA;
+  --error: #B3261E;
+  --error-bg: #FCEBEA;
+  --radius: 8px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Cabeçalho corporativo: identifica a ferramenta com clareza, sem enfeite */
+header {
+  background: var(--ink);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 3px solid var(--accent);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+/* Painel de chave de API: visualmente separado do formulário principal,
+   já que é configuração, não parte do fluxo de pergunta */
+#api-key-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+#api-key-container label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: var(--space-1);
+}
+
+#api-key {
+  flex: 1;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+#toggle-visibility {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#toggle-visibility:hover {
+  background: var(--bg);
+}
+
+/* Formulário de pergunta: elemento principal da página, mais destaque */
+#question-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+#question {
+  width: 100%;
+  min-height: 90px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  resize: vertical;
+  margin-bottom: var(--space-3);
+}
+
+#question-form button[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#question-form button[type="submit"]:hover {
+  background: #244D71;
+}
+
+/* Foco visível apenas para navegação por teclado */
+input:focus,
+button:focus,
+textarea:focus {
+  outline: none;
+}
+
+body.usando-teclado input:focus,
+body.usando-teclado button:focus,
+body.usando-teclado textarea:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Indicador de carregamento */
+#loading-indicator {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#loading-indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Resposta: o elemento de assinatura da página. A resposta em si e a
+   citação da fonte são visualmente distintas, como um documento com
+   uma nota de rodapé de referência — reforça o conceito central do
+   produto (transparência de origem da informação) */
+.result-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+.result-box > p {
+  margin: 0 0 var(--space-3) 0;
+  color: var(--ink);
+  font-size: 15.5px;
+}
+
+.source-box {
+  background: var(--source-bg);
+  border-left: 3px solid var(--source-tag);
+  border-radius: 0 6px 6px 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.source-box strong {
+  color: var(--source-tag);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
